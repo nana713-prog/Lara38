@@ -1,0 +1,312 @@
+<title>空気と健康のまとめ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday（学びのノート・やわらかく）
+   IDEA 土と植物の色でつくる「おうちの空気」の学習ノート
+   PICTURE 汚れた空気が2層フィルターを通ってきれいになる部屋のイラスト＋粒の大きさものさし
+   COLOUR 砂色の地、焦げ茶の文字、テラコッタ、モスグリーン、クレイ
+   TYPE Zen Maru Gothic + Noto Sans JP
+   LAYOUT PCは左に結論・右にイラスト／スマホはタイトル→イラスト→結論 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ece1,#1f1914);
+--paper:light-dark(#fbf7f0,#2a221c);
+--ink:light-dark(#3a2d24,#efe5d8);
+--soft:light-dark(#6e5c4e,#c4b3a2);
+--terra:light-dark(#b0603b,#e0916b);
+--moss:light-dark(#5f6d3f,#a9b880);
+--clay:light-dark(#c9a074,#a8835c);
+--sand:light-dark(#e6d9c5,#3a3028);
+--line:light-dark(#d8c8b2,#4a3e33);
+--mossbg:light-dark(#e4e6d3,#2c3122);
+--terrabg:light-dark(#f2dfd1,#3b281f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.3;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:clamp(22px,2.8vw,30px);margin-bottom:.6em}
+h3{font-size:18px;margin-bottom:.3em}
+p{margin:0 0 .8em}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--sand);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.meta{color:var(--soft);font-size:14px;margin:.6em 0 1.2em}
+.point{background:var(--paper);border-radius:18px;padding:18px 20px;border:1px solid var(--line)}
+.point h3{color:var(--terra)}
+.point ul{margin:0;padding-left:1.2em}
+.point li{margin:.25em 0}
+.fig{position:relative;min-height:340px;border-radius:22px;overflow:hidden;background:var(--paper)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.moss{background:var(--mossbg)}
+.paper{background:var(--paper)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.moss .card{background:var(--bg)}
+.big{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(34px,5vw,52px);color:var(--terra);line-height:1.1;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow div{background:var(--paper);border-radius:14px;padding:14px;border-top:5px solid var(--moss)}
+.flow b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px;color:var(--moss)}
+.ruler{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) max-content;gap:12px;align-items:center}
+.bar{height:18px;border-radius:9px;background:var(--clay)}
+.row.hl .bar{background:var(--moss)}
+.row.hl{font-weight:700}
+.row .v{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vs .card{border-top:6px solid var(--terra)}
+.vs .card:nth-child(2){border-top-color:var(--moss)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500}
+.quote{border-left:4px solid var(--clay);padding:4px 0 4px 14px;margin:0 0 12px}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.todo li{background:var(--paper);border-radius:14px;padding:14px 16px 14px 48px;position:relative;border:1px solid var(--line)}
+.todo li::before{content:"";position:absolute;left:16px;top:18px;width:18px;height:18px;border:2px solid var(--moss);border-radius:6px}
+.tag{display:inline-block;background:var(--terrabg);color:var(--terra);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-right:6px}
+footer{font-size:13px;color:var(--soft)}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}50%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+.dust{animation:drift 5s ease-in infinite}
+.wave{animation:rise 4s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.dust,.wave{animation:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}}
+@media(max-width:600px){.grid2,.vs{grid-template-columns:1fr}.row{grid-template-columns:1fr max-content}.row .bar{grid-column:1/-1;order:3}table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:260px}}
+</style>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>きれいな空気は、<br>健康のいちばんの土台</h1>
+   <p class="meta">まりさんの講義まとめ（空気清浄機編）｜水・空気・栄養シリーズ</p>
+   <div class="point">
+    <h3>まず結論</h3>
+    <ul>
+     <li>人が一生で体に取り入れるものの<b>約83%は空気</b>。食べ物以上に大切。</li>
+     <li>家の中の空気は、<b>自分の工夫で変えられる</b>。まずは寝室から。</li>
+     <li>空気清浄機は<b>「何が・どれだけ取れるか」のデータ</b>で選ぶ。</li>
+    </ul>
+   </div>
+  </div>
+  <div class="fig" id="hero" aria-label="汚れた空気がフィルターを通ってきれいな空気になるイラスト">
+   <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+    <rect width="600" height="420" fill="var(--paper)"/>
+    <rect y="330" width="600" height="90" fill="var(--sand)"/>
+    <rect x="40" y="250" width="200" height="80" rx="14" fill="var(--clay)" opacity=".55"/>
+    <rect x="40" y="230" width="200" height="34" rx="12" fill="var(--paper)" stroke="var(--line)"/>
+    <rect x="50" y="215" width="54" height="26" rx="10" fill="var(--terrabg)"/>
+    <g fill="var(--terra)" opacity=".75">
+     <circle class="dust" style="--dx:150px" cx="120" cy="120" r="7"/>
+     <circle class="dust" style="--dx:180px;animation-delay:-1s" cx="70" cy="170" r="5"/>
+     <circle class="dust" style="--dx:130px;animation-delay:-2s" cx="160" cy="80" r="4"/>
+     <circle class="dust" style="--dx:200px;animation-delay:-3s" cx="40" cy="110" r="6"/>
+     <circle class="dust" style="--dx:120px;animation-delay:-1.5s" cx="190" cy="190" r="3"/>
+     <circle class="dust" style="--dx:170px;animation-delay:-4s" cx="100" cy="60" r="3"/>
+    </g>
+    <text x="40" y="40" font-size="17" fill="var(--soft)" font-family="Noto Sans JP">ほこり・花粉・ウイルス・におい</text>
+    <ellipse cx="400" cy="345" rx="80" ry="12" fill="var(--ink)" opacity=".12"/>
+    <rect x="335" y="110" width="130" height="235" rx="30" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+    <rect x="352" y="150" width="96" height="70" rx="10" fill="var(--paper)" stroke="var(--line)"/>
+    <g stroke="var(--clay)" stroke-width="3"><line x1="362" y1="165" x2="438" y2="165"/><line x1="362" y1="180" x2="438" y2="180"/><line x1="362" y1="195" x2="438" y2="195"/><line x1="362" y1="210" x2="438" y2="210"/></g>
+    <rect x="352" y="230" width="96" height="90" rx="10" fill="var(--ink)" opacity=".75"/>
+    <circle cx="400" cy="130" r="5" fill="var(--moss)"/>
+    <g fill="none" stroke="var(--moss)" stroke-width="4" stroke-linecap="round">
+     <path class="wave" d="M370 95 q15 -15 30 0 t30 0"/>
+     <path class="wave" style="animation-delay:-1.3s" d="M360 70 q20 -15 40 0 t40 0"/>
+     <path class="wave" style="animation-delay:-2.6s" d="M375 45 q12 -12 25 0 t25 0"/>
+    </g>
+    <text x="478" y="186" font-size="15" fill="var(--soft)" font-family="Noto Sans JP">粒子フィルター</text>
+    <text x="478" y="280" font-size="15" fill="var(--soft)" font-family="Noto Sans JP">活性炭フィルター</text>
+    <text x="440" y="40" font-size="17" fill="var(--moss)" font-family="Noto Sans JP" font-weight="700">きれいな空気</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>健康は「細胞の材料」から</h2>
+  <p>健康には度合いがあって、ピラミッドの一番上（ベストな状態）をめざす考え方です。日本の病院は「病気を治す」が中心ですが、ここでは<b>体質を良くして健康度を上げる</b>ことを考えます。</p>
+  <div class="flow">
+   <div><b>① 細胞</b>体は約37兆〜60兆個の細胞のかたまり。それが「自分」。</div>
+   <div><b>② 血液</b>細胞の質 ≒ 血液の質。新しい細胞は毎日生まれ変わる。</div>
+   <div><b>③ 材料</b>細胞の材料は<b>水・栄養・空気（酸素）</b>の3つ。</div>
+   <div><b>④ 今日のテーマ</b>このうち<b>空気の質</b>を上げる方法。</div>
+  </div>
+  <p class="note" style="margin-top:12px">講義では、水（浄水器イースプリング）・栄養（ニュートリライト）・空気（アトモスフィア）の3つが、それぞれ世界売上No.1のブランドと紹介されました。</p>
+ </div>
+</section>
+
+<section class="band moss">
+ <div class="wrap grid2">
+  <div>
+   <h2>肺を悪くすると、どうなる？</h2>
+   <p>元・呼吸器科の看護師さんの動画より。健康な肺は<b>風船のように</b>ふくらんだり、しぼんだりします。</p>
+   <p>傷んだ肺はゴワゴワの風船のようになり、古い空気（二酸化炭素が多い）が外に出ていきません。だから<b>いくら呼吸しても苦しい</b>。</p>
+   <p class="quote">体感は「ずっと溺れているような感じ」。むせて苦しい状態が、いつまでも落ち着かないイメージです。</p>
+  </div>
+  <div class="grid2" style="align-content:start">
+   <div class="card"><div class="big">83%</div>一生で体に取り入れるもののうち、空気の割合</div>
+   <div class="card"><div class="big">約半数</div>アレルギー疾患をもつ日本人</div>
+   <div class="card"><div class="big">1/3</div>人生のうち眠っている時間</div>
+   <div class="card"><div class="big">1996年</div>空気中のダイオキシンが日本は世界より多かった年のデータ</div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>日本の空気、実は安心できない</h2>
+   <ul>
+    <li><b>NASAのデータ</b>では、日本は「空気の汚れで早く亡くなる人が多い地域（茶色が濃い）」に入ります。すぐ西に中国があることも一因。</li>
+    <li><b>ダイオキシン</b>：昔の焼却炉や火力発電所の影響。遺伝子を傷つける化学物質で、自然界では<b>分解されずにたまり続けます</b>。体に入ると処理がとても難しい。</li>
+    <li>生まれてくる赤ちゃんの体にも、すでに何かしらの汚染物質が入っている、という資料も紹介されました。</li>
+   </ul>
+  </div>
+  <div class="card" style="background:var(--terrabg);border:0">
+   <h3>でも、できることはある！</h3>
+   <p>外の環境はひとりでは変えにくいけれど、<b>家の中の空気は、住んでいる自分の知恵と工夫で変えられます</b>。これが「自助努力」。</p>
+   <p style="margin:0">食べ物・飲み物は意識して選べますが、空気は寝ている間も無意識に吸っています。だから<b>室内の空気に手を打つのが、いちばん効率がいい</b>のです。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap">
+  <h2>空気と睡眠の深い関係</h2>
+  <p>夜、布団をめくると、ほこり・カビ・菌がふわっと舞い上がり、寝ている間に顔にふりかかって吸い込んでいます。</p>
+  <div class="vs">
+   <div class="card">
+    <h3 style="color:var(--terra)">空気が汚れていると</h3>
+    <p><b>交感神経</b>（戦うモード）が優位に。</p>
+    <ul><li>血管がちぢむ</li><li>血圧・心拍数が上がる</li><li>眠っても休まらない</li></ul>
+   </div>
+   <div class="card">
+    <h3 style="color:var(--moss)">空気がきれいだと</h3>
+    <p><b>副交感神経</b>（リラックスモード）が自然に優位に。</p>
+    <ul><li>心拍・血圧が下がる</li><li>すみずみまで酸素と栄養が届く</li><li>体の修復が進み、眠りが深くなる</li></ul>
+   </div>
+  </div>
+  <p class="note" style="margin-top:14px">こんな人は寝室の空気を見直すサインかも：目覚ましがないと起きられない／通勤中ぼーっとする／お昼に眠くなる。</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>どれだけ小さい粒まで取れる？</h2>
+  <p>看護師目線の選び方は2つ。<b>①ウイルス対策</b>と<b>②化学物質対策</b>が、客観的なデータで示されているか。下は粒の大きさのものさしです（小さいほどバーが短い）。</p>
+  <div class="ruler" id="ruler"></div>
+  <p class="note" style="margin-top:12px">※HEPA（ヘパ）フィルター＝0.3μmの粒を99.97%以上取れる医療・精密工場レベルの基準。アトモスフィアは0.0024μmの粒を99.99%除去と説明されています。PM2.5をボールの大きさとすると、取れるのは<b>米粒サイズ</b>。花粉の除去率は100%。（数値は講義・メーカー資料の説明より）</p>
+ </div>
+</section>
+
+<section class="band moss">
+ <div class="wrap">
+  <h2>中には2つのフィルター</h2>
+  <p>カタログ124ページの、本体の下半分に入っているフィルターの話です。</p>
+  <div class="grid2">
+   <div class="card"><span class="tag">粒子フィルター</span><h3 style="margin-top:8px">微粒子・ウイルスをキャッチ</h3><p style="margin:0">動画で出てきた「HEPAよりすごいフィルター」。花粉・ほこり・細菌・ウイルスなどの細かい粒をここで取ります。</p></div>
+   <div class="card"><span class="tag">活性炭フィルター</span><h3 style="margin-top:8px">においと化学物質を吸着</h3><p style="margin:0">浄水器と同じ活性炭が<b>ずっしり</b>入っています（昔の冷蔵庫の脱臭剤のペラペラとは別物）。においや塗料・接着剤などの化学物質を吸い付けます。</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">タバコを吸わない部屋で1年使ったフィルターでも、交換時には真っ黒に。「交換のたびに感動する」とのこと。</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>選ぶときのチェックポイント</h2>
+  <div class="grid3">
+   <div class="card"><h3>① 何がどれだけ取れるか</h3><p style="margin:0">いちばん大事。家電量販店の多くの製品は、ここをはっきり公表していないそう。浄水器も同じ考え方です。</p></div>
+   <div class="card"><h3>② 風量より「CADR」</h3><p style="margin:0">CADR＝きれいな空気を1分間にどれだけ出せるか。ただの風量とは別物。欧米の認証をとっているかも目安に。</p></div>
+   <div class="card"><h3>③ データの条件</h3><p style="margin:0">日本のカタログの「◯%除去」は使い始めすぐのデータが多い。交換時期まで性能が続くかは、まりさんがメーカーに確認予定。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap">
+  <h2>大きいタイプとミニ、どう違う？</h2>
+  <div class="scroll">
+   <table>
+    <thead><tr><th></th><th>大きいタイプ</th><th>ミニ</th></tr></thead>
+    <tbody>
+     <tr><td>適用の広さ</td><td>約26畳（講義中28畳とも）</td><td>約11畳</td></tr>
+     <tr><td>重さ</td><td>約12kg</td><td>約5kg（お米1袋くらい）</td></tr>
+     <tr><td>音</td><td>いちばん弱い運転だと、とても静か</td><td>弱運転でも少し音あり。スリープモードなら気にならない</td></tr>
+     <tr><td>おすすめの場所</td><td>寝室・リビング</td><td>子ども部屋・持ち運び用</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="note" style="margin-top:10px">ランニングコストは本体＋フィルター代で計算すると1日あたり約38.4円（動画の説明より）。音はアムウェイプラザで実物を確かめるのがおすすめ。</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>使っている人の実感</h2>
+   <p class="quote">お掃除がとにかく楽。何日たっても棚にほこりが積もらない。</p>
+   <p class="quote">寝室に置いた最初の朝から、眠りの深さが違った。のどのガラガラ・鼻の不調も減った。</p>
+   <p class="quote">部屋の端で子どもがくしゃみ。2分ほどで反対側の清浄機が「ブーン」と強運転に。センサーで汚れを感じて動くので、ふだんは静かで電気代も少ない。</p>
+   <p class="quote">タバコやお年寄りの家のにおいも、使い続けるうちに減っていった。花粉症の人も、その部屋では症状が出ない。</p>
+  </div>
+  <div>
+   <h2>リフォーム後の空気にも</h2>
+   <p>参加者さんはお部屋のクロス張り替えやペンキ塗りをしたばかり。寝るときに息苦しさを感じたそうです。</p>
+   <div class="card">
+    <h3>シックハウス症候群とは</h3>
+    <p style="margin:0">塗料や接着剤など、家の中の化学物質で体調をくずすこと。20年ほど前に大きな問題になりました。ひどくなると<b>化学物質過敏症</b>になり、いろいろな化学物質に反応してしまいます。活性炭フィルターは、こうした化学物質の対策に役立ちます。</p>
+   </div>
+   <p class="note" style="margin-top:12px">買い方のポイント（講義内の説明）：まず寝室に1台から。30日以内なら使っても返品できる。サプリなど必要なものと組み合わせると還元が大きくなる。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band moss">
+ <div class="wrap grid2">
+  <div>
+   <h2>次にやってみること</h2>
+   <ul class="todo">
+    <li>今夜、寝室の空気と朝の目覚めを意識してみる（窓開け・寝具のほこり対策から）</li>
+    <li>カタログ124ページで2つのフィルターと2機種を見比べる</li>
+    <li>アムウェイプラザで大きいタイプとミニの<b>音</b>を確認する</li>
+    <li>「交換時期まで99.99%が続くか」まりさんの回答をメモしておく</li>
+    <li>Instagram用に「一生で取り込むものの83%は空気」を1枚の図にしてみる（Canvaで）</li>
+   </ul>
+  </div>
+  <div>
+   <h2>メモ・次回予定</h2>
+   <div class="card">
+    <p><b>講義中の小ネタ</b>：豆乳ヨーグルトに麹を入れると、クリームチーズのようになる、という話題が聞こえていました（文字起こしが途切れていたので、詳しくは確認してね）。</p>
+    <p style="margin:0"><b>次回</b>：13時スタート。30日の夜は西崎さんの回で、糖尿病のお話（21時15分ごろ〜の予定）。日時はご自身でも確認を。</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">文字起こしから作成した学習ノートです。文字起こしで「雨」となっていた部分はアムウェイ、「アトモス」はアトモスフィアと読みかえています。数値や効果は講義・メーカー資料の説明で、聞き取りにくい部分は「約」としています。</div>
+</footer>
+
+<script>
+{
+const items=[
+ ["花粉","約10〜30μm",20],
+ ["PM2.5","2.5μm",2.5],
+ ["細菌","約1μm",1],
+ ["HEPAの基準","0.3μm",0.3],
+ ["インフルエンザウイルス","約0.1μm",0.1],
+ ["アトモスフィアが取れる粒","0.0024μm",0.0024,1]
+];
+const pct=s=>Math.max(4,(Math.log10(s)+3)/5*100);
+document.getElementById('ruler').innerHTML=items.map(([n,v,s,h])=>
+ `<div class="row${h?' hl':''}"><span>${n}</span><div><div class="bar" style="width:${pct(s).toFixed(1)}%"></div></div><span class="v">${v}</span></div>`).join('');
+}
+</script>
